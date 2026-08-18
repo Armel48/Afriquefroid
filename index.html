@@ -1,97 +1,87 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>coder-app-name</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    <title>Afrique Froid SARL | Génie climatique, CVC & Froid industriel</title>
+    <meta
+      name="description"
+      content="Afrique Froid SARL accompagne vos projets de climatisation, ventilation, traitement d'air et froid industriel en Côte d'Ivoire et en Afrique de l'Ouest."
     />
-    <style>
-      /* 内联样式确保主题色立即生效，避免闪烁 */
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        width: 100%;
-        height: 100%;
-      }
-      html.light,
-      html.light body {
-        background-color: #ffffff !important;
-        color: #000000;
-      }
-      html.dark,
-      html.dark body {
-        background-color: #1a1a1a !important;
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      // 在 React 加载前立即设置主题，避免闪烁
-      (function () {
-        const isInIframe = window.self !== window.top;
+    <meta
+      name="keywords"
+      content="Afrique Froid, climatisation Abidjan, climatisation Côte d'Ivoire, HVAC Côte d'Ivoire, CVC Côte d'Ivoire, froid industriel Côte d'Ivoire, ventilation Abidjan, traitement d'air Côte d'Ivoire, installation climatisation Abidjan, maintenance climatisation Abidjan, génie climatique Côte d'Ivoire"
+    />
+    <link rel="canonical" href="https://www.afriquefroid.com/" />
 
-        function applyThemeToDOM(theme) {
-          document.documentElement.classList.remove("light", "dark");
-          document.documentElement.classList.add(theme);
-          document.documentElement.setAttribute("data-theme", theme);
-        }
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Afrique Froid SARL" />
+    <meta property="og:title" content="Afrique Froid SARL | Génie climatique, CVC & Froid industriel" />
+    <meta
+      property="og:description"
+      content="Des solutions CVC conçues pour les environnements les plus exigeants. Climatisation, ventilation, traitement d'air et froid industriel, de l'étude à la maintenance."
+    />
+    <meta property="og:url" content="https://www.afriquefroid.com/" />
+    <meta property="og:image" content="https://image.qwenlm.ai/generated-images/1c59262c-757e-4e3c-a59b-f0c96103335e/_result.png" />
+    <meta property="og:locale" content="fr_FR" />
 
-        if (isInIframe) {
-          // 监听父窗口主动推送的主题消息
-          window.addEventListener("message", function (event) {
-            if (event.data && typeof event.data.theme === "string") {
-              const theme = event.data.theme;
-              if (theme === "light" || theme === "dark") {
-                applyThemeToDOM(theme);
-              }
-            }
-          });
-        } else {
-          // 非 iframe 环境，使用默认 light 主题
-          applyThemeToDOM("light");
-        }
-      })();
-    </script>
-      <script>
-      (function () {
-        if (window.self === window.top) return;
-        var reported = {};
-        window.addEventListener("error", function (event) {
-          // 资源加载失败的 error 事件没有 message，此处仅上报 JS 运行时错误
-          if (!event || !event.message) return;
-          var key =
-            event.message + "|" + (event.filename || "") + "|" + (event.lineno || 0);
-          if (reported[key]) return; // 相同错误只上报一次，避免渲染循环刷屏
-          reported[key] = true;
-          try {
-            window.parent.postMessage(
-              {
-                type: "sandbox-runtime-error",
-                payload: {
-                  message: String(event.message).slice(0, 500),
-                  filename: event.filename || "",
-                  lineno: event.lineno || 0,
-                  colno: event.colno || 0,
-                  stack:
-                    event.error && event.error.stack
-                      ? String(event.error.stack).slice(0, 2000)
-                      : ""
-                }
-              },
-              "*"
-            );
-          } catch (e) {
-            /* 上报失败不影响页面运行 */
-          }
-        });
-      })();
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Afrique Froid SARL | Génie climatique, CVC & Froid industriel" />
+    <meta
+      name="twitter:description"
+      content="L'expertise CVC au service des environnements exigeants — Abidjan, Côte d'Ivoire, Afrique de l'Ouest."
+    />
+    <meta name="twitter:image" content="https://image.qwenlm.ai/generated-images/1c59262c-757e-4e3c-a59b-f0c96103335e/_result.png" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071A2B'/%3E%3Cpath d='M16 6v20M16 6l-3 3M16 6l3 3M16 26l-3-3M16 26l3-3M7.3 11l17.4 10M7.3 11l-.4 4.2M7.3 11L11 8.9M24.7 21l.4-4.2M24.7 21L21 23.1M24.7 11L7.3 21M24.7 11l-3.7-2.1M24.7 11l.4 4.2M7.3 21l3.7 2.1M7.3 21l-.4-4.2' stroke='%2319B5D8' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts : Sora (display) + Inter (texte) + IBM Plex Mono (labels techniques) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Données structurées : Organization + LocalBusiness -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["Organization", "LocalBusiness", "HVACBusiness"],
+        "name": "Afrique Froid SARL",
+        "description": "Expert en génie climatique, climatisation, ventilation, traitement d'air et froid industriel en Afrique de l'Ouest.",
+        "url": "https://www.afriquefroid.com/",
+        "email": "info@afriquefroid.com",
+        "telephone": "+2252721514072",
+        "foundingDate": "2016",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Marcory Zone 4, 21 BP 384 Abidjan 21",
+          "addressLocality": "Abidjan",
+          "addressRegion": "Marcory",
+          "addressCountry": "CI"
+        },
+        "areaServed": ["Côte d'Ivoire", "Afrique de l'Ouest"],
+        "numberOfEmployees": { "@type": "QuantitativeValue", "minValue": 11, "maxValue": 50 },
+        "identifier": "CI-ABJ-03-2023-M-10094",
+        "knowsAbout": [
+          "Climatisation",
+          "Ventilation",
+          "Traitement d'air",
+          "Froid industriel",
+          "Régulation HVAC",
+          "Maintenance CVC"
+        ]
+      }
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

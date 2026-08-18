@@ -1,1 +1,157 @@
 @import "tailwindcss";
+
+@theme {
+  /* Palette Afrique Froid — Corporate Engineering */
+  --color-ink: #071a2b;
+  --color-deep: #0b2d45;
+  --color-abyss: #051322;
+  --color-tech: #087ea4;
+  --color-ice: #19b5d8;
+  --color-frost: #7fdcec;
+  --color-mist: #f4f7f9;
+  --color-steel: #5b6873;
+  --color-line: #dde6ec;
+  --color-paper: #fbfdfe;
+
+  --font-display: "Sora", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-blink: blink 1.6s steps(2, start) infinite;
+  --animate-scan: scan 7s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 14s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes scan {
+    from {
+      transform: translateY(-8%);
+    }
+    to {
+      transform: translateY(8%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-mist);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-ice);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ————— Couches techniques ————— */
+
+.blueprint {
+  background-image:
+    linear-gradient(rgba(25, 181, 216, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 181, 216, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.blueprint-light {
+  background-image:
+    linear-gradient(rgba(7, 26, 43, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(7, 26, 43, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.noise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.label-tech {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Titre hachuré technique */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(25, 181, 216, 0.5) 0,
+    rgba(25, 181, 216, 0.5) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Lien souligné animé */
+.link-under {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-under:hover,
+.link-under:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Barre de défilement discrète */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-mist);
+}
+::-webkit-scrollbar-thumb {
+  background: #b9c9d4;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-tech);
+}
+
+.mask-fade-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,2 @@
+# Afriquefroid
+MVP AfriqueFroid
